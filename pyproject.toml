@@ -6,7 +6,7 @@ build-backend = "maturin"
 name = "uon"
 version = "0.0.7"
 description = "Ultra-secure, biometric-signed remote terminal execution for macOS, Linux, and WSL."
-authors = [{name = "Sebastien Rousseau", email = "sebastian.rousseau@gmail.com"}]
+authors = [{name = "Sebastien Rousseau", email = "sebastienrousseau@users.noreply.github.com"}]
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
 readme = "README.md"
