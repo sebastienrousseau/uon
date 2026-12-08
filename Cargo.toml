@@ -18,7 +18,8 @@ path = "src/uon_core/bin/uon_zsp_broker.rs"
 [dependencies]
 # Standard cross-platform dependencies
 serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
+# Floor at the release that fixes RUSTSEC-2026-0649, -0650 and -0659.
+serde_json = "1.0.157"
 base64 = "0.22"
 hex = "0.4.3"
 sha2 = "0.10.9"
@@ -33,11 +34,13 @@ pyo3 = { version = "0.29.0", features = ["extension-module"] }
 # Without the default `rsa` feature: the rsa crate has an unfixed timing
 # advisory (RUSTSEC-2023-0071), so uon supports ed25519 and ECDSA keys only.
 russh = { version = "0.65.1", default-features = false, features = ["flate2", "aws-lc-rs"] }
-tokio = { version = "1.37.0", features = ["full", "net"] }
+# 1.53.3 fixes RUSTSEC-2026-0386 (AsyncFd I/O safety).
+tokio = { version = "1.53.3", features = ["full", "net"] }
 tokio-vsock = "0.7.2"
 libc = "0.2"
 zeroize = { version = "1.8.1", features = ["zeroize_derive"] }
-anyhow = "1.0"
+# 1.0.103 fixes RUSTSEC-2026-0190 (downcast_mut unsoundness).
+anyhow = "1.0.103"
 futures = "0.3"
 async-trait = "0.1"
 dirs-next = "2.0"
